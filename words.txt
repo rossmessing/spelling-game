@@ -1,0 +1,167 @@
+# Spelling Bee Practice word list
+# Format: tier|word|pos|lang|definition|sentence|tip|say
+#   tier: 1-5 (difficulty)
+#   lang: language of origin, or "uncertain"
+#   definition must not contain the word; sentence must contain it exactly once
+#   tip (optional): shown after an attempt, never spoken
+#   say (optional): respelling used only to make the voice pronounce the word correctly
+# After editing, run: python3 tools/build_audio.py && python3 tools/check.py
+
+# ---------- Tier 1 ----------
+1|believe|verb|Old English|to think that something is true|I believe it will snow tomorrow.|i before e, except after c: bel-I-E-ve|
+1|beautiful|adjective|French|very pretty or pleasing to look at|The sunset over the lake was beautiful.|Starts like "beau" (French for handsome): b-e-a-u|
+1|calendar|noun|Latin|a chart that shows the days, weeks, and months of a year|Mom wrote my soccer games on the calendar.|It ends in -ar, not -er.|
+1|caught|verb|French|grabbed and held something moving; the past tense of catch|She caught the ball with one hand.|The gh is silent: c-a-u-g-h-t.|
+1|chocolate|noun|Nahuatl, by way of Spanish|a sweet brown food made from roasted cacao beans|We drank hot chocolate after sledding.|Don't skip the middle o: choc-O-late.|
+1|circle|noun|Latin|a perfectly round shape|The children sat in a circle on the rug.|Both c's sound different: the first is soft (s), the second is hard (k).|
+1|comfortable|adjective|French|relaxed and free from pain or worry|This old sweater is very comfortable.|comfort + able: say "com-FORT-able" in your head.|
+1|different|adjective|Latin|not the same as something else|My brother and I like different kinds of music.|Double f, and the middle e is easy to forget: diff-E-rent.|
+1|disappear|verb|Latin|to go out of sight|Watch the magician make the coin disappear.|dis + appear: one s, two p's.|
+1|enough|adjective|Old English|as much as is needed|Do we have enough chairs for everyone?|The "uff" sound is spelled -ough.|
+1|favorite|adjective|Latin|liked more than all the others|Blue is my favorite color.|It ends in -ite, not -it.|
+1|friend|noun|Old English|a person you know well and like|My friend lent me her bike.|Remember: a friend to the end. f-r-i-END|
+1|guess|verb|uncertain|to give an answer without knowing for sure|Can you guess what is in the box?|A silent u after the g, and a double s.|
+1|island|noun|Old English|a piece of land with water all around it|We took a ferry to the island.|The s is silent. It was added long ago because people confused it with "isle."|
+1|knowledge|noun|Old English|the facts and skills a person has learned|Her knowledge of dinosaurs is amazing.|Silent k at the start, and "ledge" at the end.|
+1|library|noun|Latin|a place where books are kept for people to borrow|I return my books to the library every Friday.|Don't forget the first r: li-BR-ary.|
+1|listen|verb|Old English|to pay attention to sounds|Please listen carefully to the directions.|The t is silent.|
+1|minute|noun|Latin|a unit of time equal to sixty seconds|The cookies need one more minute in the oven.|It ends in -ute, like "cute."|
+1|neighbor|noun|Old English|a person who lives near you|Our neighbor waters our plants when we travel.|e before i here; -eigh- says "ay."|
+1|necessary|adjective|Latin|needed; must be done|It is necessary to wear a helmet.|One collar, two sleeves: 1 c, 2 s.|
+1|ocean|noun|Greek|a huge body of salt water|Whales swim in the ocean.|The "sh" sound is spelled with a c: o-c-e-a-n.|
+1|people|noun|Latin|human beings; persons|Many people came to the parade.|The o is silent: pe-O-ple.|
+1|receive|verb|Latin|to get something that is given or sent|Did you receive my letter?|i before e, except after c: rec-E-I-ve.|
+1|separate|adjective|Latin|apart; not joined together|Keep the eggs separate from the flour for now.|There is "a rat" in separate.|
+1|special|adjective|Latin|different from the usual in a good way|Grandma made a special cake for my birthday.|The "sh" sound is spelled -ci-.|
+1|surprise|noun|French|something you did not expect|The party was a total surprise.|Don't forget the first r: suR-prise.|
+1|though|conjunction|Old Norse|even if; in spite of the fact that|She kept running, though she was tired.|The gh is silent: t-h-o-u-g-h.|
+1|vegetable|noun|Latin|a plant or part of a plant that is eaten as food|Carrots are my favorite vegetable.|Say it slowly: veg-E-ta-ble.|
+1|weird|adjective|Old English|very strange or unusual|I heard a weird noise in the attic.|A rule-breaker: e before i, even with no c.|
+1|Wednesday|noun|Old English|the day of the week between Tuesday and Thursday|We have art class every Wednesday.|Named for the god Woden: Wed-NES-day. It starts with a capital W.|
+
+# ---------- Tier 2 ----------
+2|accommodate|verb|Latin|to have enough room for; to make fit|The hotel can accommodate two hundred guests.|Double c AND double m.|
+2|acquaintance|noun|French|a person you know a little, but not well|He is an acquaintance from my chess club.|ac + quaint + ance. Don't forget the c before the q.|
+2|ancient|adjective|French|very, very old; from long ago|We visited the ruins of an ancient city.|The "sh" sound is spelled -ci-.|
+2|apparent|adjective|Latin|easy to see or understand; obvious|It was apparent that the dog had eaten the cake.|Double p, and it ends in -ent.|
+2|auditorium|noun|Latin|a large room where an audience gathers|The whole school met in the auditorium.|audi- means "hear," as in audio.|
+2|bureau|noun|French|a chest of drawers; also an office that does a certain job|She keeps her socks in the top drawer of the bureau.|The "yoor-oh" sound is spelled -ureau.|
+2|committee|noun|Latin|a group of people chosen to do a job or make plans|The committee planned the school fair.|Double m, double t, double e.|
+2|conscience|noun|Latin|the inner sense of what is right and wrong|My conscience told me to return the wallet.|con + science.|
+2|conscious|adjective|Latin|awake and aware of what is around you|The patient was conscious after the surgery.|The "sh" sound is spelled -sci-.|
+2|courageous|adjective|French|very brave|The courageous firefighter ran into the building.|Keep the e from "courage" before -ous.|
+2|criticize|verb|Greek|to point out what is wrong with something|It is easy to criticize but harder to help.|Three i's: cr-I-t-I-c-I-ze.|
+2|definitely|adverb|Latin|for sure; without doubt|I will definitely come to your game.|It comes from "finite": de-FINITE-ly. No a!|
+2|dilemma|noun|Greek|a hard choice between two options|Choosing between the two puppies was a real dilemma.|Double m.|
+2|embarrass|verb|French|to make someone feel shy or ashamed|Please don't embarrass me in front of my friends.|Double r AND double s.|
+2|environment|noun|French|the air, water, land, and living things around us|We should protect the environment.|Hidden n: enviro-N-ment.|
+2|exaggerate|verb|Latin|to make something seem bigger or more than it really is|He likes to exaggerate the size of the fish he caught.|Double g, single r.|
+2|familiar|adjective|Latin|well known or easy to recognize|That song sounds familiar.|It ends in -iar.|
+2|fascinate|verb|Latin|to hold someone's attention very strongly|Volcanoes fascinate my little sister.|Silent c after the s: fa-S-C-inate.|
+2|gauge|noun|French|a tool that measures something, like air pressure or fuel|The gas gauge showed the tank was almost empty.|a before u: g-A-U-ge.|
+2|government|noun|Latin|the group of people who run a country, state, or town|The government built a new bridge.|govern + ment. Don't drop the n.|
+2|humorous|adjective|Latin|funny; making people laugh|She told a humorous story about her cat.|humor + ous.|
+2|hygiene|noun|Greek|keeping yourself and things clean to stay healthy|Brushing your teeth is part of good hygiene.|The y says "eye," then i before e.|
+2|immediately|adverb|Latin|right away; at once|Come inside immediately, it's starting to rain!|Double m, and keep the e: immediate + ly.|
+2|jealous|adjective|French|upset because someone has something you want|He was jealous of his friend's new bike.|The "el" sound is spelled -ea-.|
+2|leisure|noun|French|free time when you can relax|In her leisure time, she likes to paint.|e before i here.|
+2|maneuver|verb|French|to move skillfully or carefully|The driver had to maneuver around the potholes.|The "oo" sound is spelled -eu-.|
+2|mischievous|adjective|French|playful in a way that causes small trouble|The mischievous kitten knocked over my cup.|Only three syllables: mis-chie-vous. No i before -ous.|
+2|occasion|noun|Latin|a special event or a particular time|A wedding is a happy occasion.|Double c, single s.|
+2|parallel|adjective|Greek|side by side and always the same distance apart|Railroad tracks are parallel lines.|The two l's in the middle are like parallel lines: para-LL-el.|
+2|queue|noun|French|a line of people waiting their turn|We waited in a long queue for the roller coaster.|q, then "ueue": the letters u-e-u-e.|
+2|rhythm|noun|Greek|a regular, repeated pattern of sounds or beats|Clap your hands to the rhythm of the drum.|Memory trick: Rhythm Helps Your Two Hips Move.|
+
+# ---------- Tier 3 ----------
+3|ambiguous|adjective|Latin|able to be understood in more than one way|The ending of the movie was ambiguous.|ambi- means "both," as in ambidextrous.|
+3|ephemeral|adjective|Greek|lasting for only a very short time|A rainbow is ephemeral, so look quickly.|The "f" sound is spelled ph.|
+3|benevolent|adjective|Latin|kind and wanting to help others|The benevolent king fed the hungry villagers.|bene- means "well," as in benefit.|
+3|bureaucracy|noun|French and Greek|a system with many offices, rules, and forms|Getting a permit meant dealing with a lot of bureaucracy.|bureau + -cracy (rule), as in democracy.|
+3|chrysanthemum|noun|Greek|a garden flower with many thin petals|She gave her teacher a pot of yellow chrysanthemum flowers.|Greek for "gold flower": chrys- (gold) + anthemum (flower). The "k" sound is ch.|
+3|colleague|noun|French|a person you work with|Dad had lunch with a colleague from his office.|Double l, and it ends in -league, like a sports league.|
+3|conscientious|adjective|Latin|careful to do things well and correctly|A conscientious student checks her work twice.|conscience + -tious.|conshientious
+3|cumulative|adjective|Latin|growing by adding one part after another|The final test is cumulative, so study everything.|Single m: cu-mu-la-tive.|
+3|deteriorate|verb|Latin|to become worse over time|The old barn began to deteriorate in the rain.|Don't drop a syllable: de-te-ri-o-rate.|
+3|eloquent|adjective|Latin|able to speak or write in a clear and moving way|The class president gave an eloquent speech.|e-lo-QUENT.|
+3|entrepreneur|noun|French|a person who starts and runs a business|At age twelve, she became an entrepreneur selling bracelets.|entre + pre + neur. It ends in -eur.|
+3|epitome|noun|Greek|a perfect example of something|She is the epitome of kindness.|Four syllables, but it ends with a plain e.|
+3|fluorescent|adjective|Latin|giving off very bright light, or very bright in color|He wore a fluorescent orange vest while biking.|u before o: fl-U-O-r, and -sc- in the middle.|
+3|gregarious|adjective|Latin|liking to be with other people; very social|Our gregarious dog greets every visitor.|greg- means "flock," as in congregate.|
+3|hierarchy|noun|Greek|a system where people or things are ranked from top to bottom|In a wolf pack, there is a clear hierarchy.|hier + archy (rule). The "k" sound is ch.|
+3|hypocrite|noun|Greek|a person who tells others to do something but does not do it themselves|He called his brother a hypocrite for eating candy after banning it.|hypo + crite. The i sound is spelled with y.|
+3|idiosyncrasy|noun|Greek|an odd habit or way of behaving that belongs to one person|Wearing mismatched socks is her idiosyncrasy.|It ends in -asy, not -acy. -syn- has a y.|idiyo sinkrussy
+3|labyrinth|noun|Greek|a complicated maze|We got lost in the hedge labyrinth.|y in the middle, and it ends in -inth.|
+3|meticulous|adjective|Latin|very careful about small details|He is meticulous about keeping his stamp collection neat.|me-tic-u-lous.|
+3|nuance|noun|French|a very small difference in meaning, color, or feeling|A good actor can show every nuance of an emotion.|nu + ance.|
+3|omniscient|adjective|Latin|knowing everything|The narrator of the story was omniscient.|omni (all) + scient (knowing), as in science.|
+3|pneumonia|noun|Greek|a serious sickness of the lungs|Grandpa stayed in the hospital with pneumonia.|Silent p. pneum- means "lung" or "breath."|
+3|pseudonym|noun|Greek|a made-up name used by an author|Mark Twain was the pseudonym of Samuel Clemens.|Silent p. pseudo (false) + nym (name).|
+3|quarantine|noun|Italian|a time when people or animals are kept apart to stop a disease from spreading|The new puppy had to stay in quarantine for a week.|From Italian for "forty days."|
+3|reconnaissance|noun|French|exploring an area to gather information|The scouts went on a reconnaissance mission before the hike.|Double n AND double s: re-co-NN-ai-SS-ance.|
+3|silhouette|noun|French|a dark outline of something against a light background|We saw the silhouette of a deer against the sunset.|sil-hou-ette. The h is silent, and it ends in -ette.|
+3|sycamore|noun|Greek|a large tree with bark that peels off in patches|A squirrel ran up the old sycamore tree.|The first vowel is y: s-Y-c-amore.|
+3|tenacious|adjective|Latin|not giving up easily; holding on tightly|The tenacious climber reached the summit.|It ends in -acious, like "spacious."|
+3|ubiquitous|adjective|Latin|seeming to be everywhere at once|Smartphones are ubiquitous these days.|u-biq-ui-tous.|
+3|vengeance|noun|French|punishing someone in return for a wrong they did|The villain wanted vengeance for his defeat.|Keep the e after g: venge-ance.|
+
+# ---------- Tier 4 ----------
+4|acquiesce|verb|Latin|to agree to something without arguing, even if you don't really want to|After a long talk, Dad decided to acquiesce and let us camp outside.|ac + qui + esce. The c before q is easy to forget.|
+4|apocryphal|adjective|Greek|probably not true, even though many people repeat it|The story about the giant alligator in the sewer is apocryphal.|The "f" sound is ph, and the i sound is y.|
+4|bourgeois|adjective|French|caring a lot about comfort, money, and fitting in with the middle class|The play poked fun at bourgeois manners.|It ends in -geois: the e keeps the g soft.|
+4|cacophony|noun|Greek|a harsh, loud mix of sounds|The band warming up made a cacophony of noise.|caco (bad) + phony (sound), as in telephone.|
+4|chauffeur|noun|French|a person whose job is to drive someone around|The chauffeur opened the car door for the guests.|Double f, and it ends in -eur.|
+4|clandestine|adjective|Latin|done in secret|The spies held a clandestine meeting.|clan + des + tine.|
+4|conundrum|noun|uncertain|a confusing problem or a riddle|How to fit all the luggage in the car was a conundrum.|co-nun-drum.|
+4|diaphanous|adjective|Greek|so thin and light that you can almost see through it|The bride wore a diaphanous veil.|dia + phan + ous. The "f" sound is ph.|
+4|ebullient|adjective|Latin|full of cheerful energy and excitement|The ebullient fans cheered for the whole game.|Double l: e-bu-LL-ient.|
+4|euphemism|noun|Greek|a gentler word used in place of one that sounds harsh|"Passed away" is a euphemism for "died."|eu (good) + phem (speech) + ism.|
+4|facetious|adjective|Latin|joking at a time when you should be serious|He was being facetious when he said he loved homework.|It has all five vowels in order: a, e, i, o, u.|
+4|fastidious|adjective|Latin|very fussy about details and cleanliness|My fastidious cat refuses to eat from a dirty bowl.|fast + idious.|
+4|gargantuan|adjective|French|enormous; gigantic|We ate a gargantuan pizza.|Named after Gargantua, a giant in a French story.|
+4|hemorrhage|noun|Greek|heavy bleeding|The doctor worked quickly to stop the hemorrhage.|Double r followed by h: hemo-RRH-age.|
+4|impeccable|adjective|Latin|perfect; without any mistakes or flaws|The dancer's timing was impeccable.|Double c: im-pe-CC-able.|
+4|insouciant|adjective|French|calm and carefree; not worried at all|She gave an insouciant shrug when she lost the game.|in + souci (French for "worry") + ant.|
+4|juxtaposition|noun|French|placing two things side by side to compare them|The painting shows a juxtaposition of light and dark.|juxta (beside) + position.|
+4|kaleidoscope|noun|Greek|a tube with mirrors and colored pieces that make changing patterns|I turned the kaleidoscope and watched the shapes change.|ka-LEI-do-scope: e before i.|
+4|lieutenant|noun|French|an officer in the army, navy, or police|The lieutenant gave orders to the soldiers.|lieu + tenant: "lieu" means "place."|
+4|mnemonic|noun|Greek|a trick that helps you remember something|"My Very Educated Mother" is a mnemonic for the planets.|Silent m at the start.|
+4|onomatopoeia|noun|Greek|a word that sounds like the noise it names, such as buzz or sizzle|"Splash" is an example of onomatopoeia.|ono-mato-poe-ia. Remember the o-e-i-a at the end.|
+4|perfunctory|adjective|Latin|done quickly and without care, just to get it over with|He gave the dishes a perfunctory rinse.|per + func + tory.|
+4|quixotic|adjective|Spanish|having big, dreamy ideas that are not practical|Building a rocket in the backyard was a quixotic plan.|From the book character Don Quixote. It has an x.|
+4|rhetoric|noun|Greek|the art of using words to persuade people|The senator was known for her powerful rhetoric.|Silent h after the r.|
+4|sacrilegious|adjective|Latin|treating something holy or respected with great disrespect|Some fans thought changing the team's name was sacrilegious.|Tricky! It is related to "sacrilege," not "religious": sacri-LEG-ious.|
+4|surreptitious|adjective|Latin|done secretly so others won't notice|She took a surreptitious peek at her present.|Double r, single p, and -titious.|
+4|vicissitude|noun|Latin|a sudden change, often for the worse|Farmers must deal with the vicissitude of the weather.|vi-CISS-itude: c then double s.|vuh sissitood
+4|xenophobia|noun|Greek|a fear or dislike of people from other countries|The book teaches readers to fight xenophobia with kindness.|xeno (stranger) + phobia (fear). The "z" sound is x.|
+4|zephyr|noun|Greek|a soft, gentle breeze|A warm zephyr rustled the leaves.|The "f" sound is ph, and the i sound is y.|
+4|serendipity|noun|English; the writer Horace Walpole invented it in 1754|finding something good by happy accident|Finding the lost ring in the garden was pure serendipity.|ser-en-dip-ity.|
+
+# ---------- Tier 5 ----------
+5|abstemious|adjective|Latin|eating and drinking only a small amount; avoiding too much|The abstemious hiker carried only water and an apple.|abs + temi + ous.|
+5|antediluvian|adjective|Latin|extremely old-fashioned; from before the great flood in old stories|My uncle still uses an antediluvian cell phone.|ante (before) + diluvi (flood) + an.|
+5|bildungsroman|noun|German|a novel about a young person growing up|The book is a bildungsroman that follows a girl from age ten to twenty.|bildungs (education) + roman (novel).|
+5|chiaroscuro|noun|Italian|the use of strong light and dark in a painting|The painter used chiaroscuro to make the faces glow.|chiaro (light) + scuro (dark). The "k" sound is ch.|keyahruh skooroh
+5|cnidarian|noun|Greek|a sea animal with stinging cells, such as a jellyfish or coral|A jellyfish is a cnidarian.|Silent c at the start.|nydarian
+5|desiccate|verb|Latin|to dry something out completely|The hot sun will desiccate the grapes into raisins.|One s, two c's.|
+5|dichotomy|noun|Greek|a split into two very different or opposite parts|There is a dichotomy between what he says and what he does.|di (two) + chotomy (cutting). The "k" sound is ch.|
+5|ennui|noun|French|a bored and restless feeling|By the third rainy day, a feeling of ennui filled the house.|Double n, and it ends in -ui.|ahnwee
+5|gnocchi|noun|Italian|small, soft dumplings made from potato or flour|We had gnocchi with tomato sauce for dinner.|Silent g at the start, and double c.|nohkee
+5|guttural|adjective|Latin|harsh-sounding and made deep in the throat|The dog gave a low, guttural growl.|Double t: gu-TT-ural. Related to "gutter."|
+5|ineffable|adjective|Latin|too great or beautiful to be described in words|We felt ineffable joy at the top of the mountain.|in + eff + able. Double f.|
+5|logorrhea|noun|Greek|talking far too much, often without making sense|His speech was a case of logorrhea that lasted an hour.|logo (word) + rrhea (flow). Double r and h.|logguh reeuh
+5|mellifluous|adjective|Latin|sweet and smooth to hear|The singer had a mellifluous voice.|mel (honey) + fluous (flowing). Double l.|
+5|obsequious|adjective|Latin|too eager to please or obey|The obsequious waiter kept refilling our glasses every minute.|ob + sequi + ous.|
+5|pusillanimous|adjective|Latin|lacking courage; timid|The pusillanimous lion in the story was afraid of mice.|Single s, double l: pu-si-LL-animous.|
+5|rhododendron|noun|Greek|a bush with large clusters of colorful flowers|Pink blossoms covered the rhododendron by the porch.|rhodo (rose) + dendron (tree). Silent h after the first r.|
+5|sesquipedalian|adjective|Latin|using very long words|The professor gave a sesquipedalian lecture that confused everyone.|Latin for "a foot and a half long": sesqui + pedal + ian.|seskwipidaylian
+5|sphygmomanometer|noun|Greek|a tool for measuring blood pressure|The nurse wrapped the sphygmomanometer cuff around my arm.|sphygmo (pulse) + mano (thin) + meter (measure).|
+5|supercilious|adjective|Latin|acting as if you are better than others|She gave the newcomer a supercilious look.|super + cili (eyebrow) + ous. Think of raised eyebrows.|
+5|syzygy|noun|Greek|a straight-line lineup of three objects in space, such as the sun, moon, and Earth|A solar eclipse happens during a syzygy.|Three y's: s-Y-z-Y-g-Y.|
+5|tergiversate|verb|Latin|to keep changing your opinion or avoid giving a clear answer|The witness began to tergiversate when asked about the money.|tergi (back) + versate (turn).|terjiversate
+5|ukulele|noun|Hawaiian|a small guitar with four strings|He strummed a happy song on his ukulele.|u-ku-le-le: it alternates consonant, vowel.|
+5|vociferous|adjective|Latin|loud and forceful in expressing opinions|The fans were vociferous in their support.|voci (voice) + ferous (carrying).|
+5|weltanschauung|noun|German|a person's whole way of seeing the world|Traveling changed her weltanschauung.|welt (world) + anschauung (view). Note the -schau- in the middle.|veltahn shouwoong
+5|zeitgeist|noun|German|the general mood and ideas of a particular time|The song captured the zeitgeist of the 1960s.|zeit (time) + geist (spirit). ei twice.|
+5|schadenfreude|noun|German|pleasure felt at someone else's bad luck|He felt a bit of schadenfreude when his rival tripped.|schaden (harm) + freude (joy).|shahdenfroyduh
+5|pterodactyl|noun|Greek|a flying reptile that lived in the time of the dinosaurs|A model pterodactyl hung from the museum ceiling.|Silent p. ptero (wing) + dactyl (finger).|
+5|ptarmigan|noun|Scottish Gaelic|a bird of the grouse family whose feathers turn white in winter|A ptarmigan blended into the snow.|Silent p, added long ago by mistake to make it look Greek.|

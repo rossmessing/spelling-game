@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling Bee Practice</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1d2733; --muted: #5b6673;
+    --accent: #2c5f8a; --accent-ink: #ffffff; --soft: #e4ebf2;
+    --good: #23703f; --good-bg: #e3f3e8; --bad: #b3261e; --bad-bg: #fbe7e5;
+    --line: #d5d9de;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 20px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 18px 40px; }
+  h1 { font-size: 34px; margin: 18px 0 6px; }
+  h2 { font-size: 26px; margin: 8px 0 12px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  button {
+    font: inherit; min-height: 56px; padding: 10px 18px; border-radius: 12px;
+    border: 2px solid var(--accent); background: var(--card); color: var(--accent);
+    cursor: pointer; touch-action: manipulation; font-weight: 600;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: .45; }
+  button:active { transform: translateY(1px); }
+  .big { font-size: 26px; min-height: 84px; width: 100%; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 0; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 14px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 30px; }
+  .stat span { color: var(--muted); font-size: 16px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .topbar .count { font-size: 20px; color: var(--muted); font-weight: 600; }
+  .topbar button { min-height: 48px; padding: 6px 16px; font-size: 18px; border-color: var(--line); color: var(--muted); }
+
+  .clips { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+  .clips button { padding: 8px 6px; font-size: 18px; }
+  @media (max-width: 560px) { .clips { grid-template-columns: 1fr 1fr; } }
+
+  form.answer { display: flex; gap: 10px; }
+  form.answer input {
+    flex: 1; min-width: 0; font: inherit; font-size: 30px; padding: 10px 14px; min-height: 64px;
+    border: 3px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink);
+    letter-spacing: .04em;
+  }
+  form.answer input:focus { outline: none; border-color: var(--accent); }
+  form.answer button { min-width: 110px; font-size: 22px; }
+
+  .feedback { border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
+  .feedback.good { background: var(--good-bg); color: var(--good); }
+  .feedback.bad { background: var(--bad-bg); }
+  .verdict { font-size: 28px; font-weight: 700; }
+  .feedback.bad .verdict { color: var(--bad); }
+  .spelled { font-size: 32px; letter-spacing: .05em; font-weight: 700; word-break: break-all; }
+  .attempt { font-size: 26px; letter-spacing: .05em; color: var(--bad); text-decoration: line-through; word-break: break-all; }
+  .spelled .miss { color: var(--bad); text-decoration: underline; text-decoration-thickness: 3px; }
+  dl.info { margin: 12px 0 4px; }
+  dl.info dt { font-weight: 700; color: var(--muted); font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin-top: 10px; }
+  dl.info dd { margin: 2px 0 0; }
+  .tip { background: #fff7d6; border-radius: 10px; padding: 8px 12px; margin-top: 12px; }
+  mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+
+  .choices { display: grid; gap: 12px; margin-top: 14px; }
+  .choices button { text-align: left; font-weight: 500; color: var(--ink); border-color: var(--line); min-height: 64px; line-height: 1.3; }
+  .choices button.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 700; }
+  .choices button.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .theword { font-size: 40px; font-weight: 700; letter-spacing: .03em; margin: 4px 0; word-break: break-word; }
+
+  ul.missed { padding-left: 22px; }
+  ul.missed li { margin: 4px 0; }
+  .score { font-size: 44px; font-weight: 800; }
+  .hint { color: var(--bad); font-size: 17px; }
+  .danger { border-color: var(--line); color: var(--muted); font-size: 16px; min-height: 48px; }
+  .danger.armed { border-color: var(--bad); color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+
+  <section id="loading"><p class="muted">Loading words…</p></section>
+
+  <section id="error" hidden>
+    <h1>Couldn't load the word list</h1>
+    <p id="error-msg"></p>
+    <p class="muted">If you opened this file directly from your computer, run <code>python3 -m http.server</code> in the project folder and visit <code>http://localhost:8000</code> instead.</p>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" hidden>
+    <h1>Spelling Bee Practice 🐝</h1>
+    <div class="stats">
+      <div class="stat"><b id="st-mastered">0</b><span>words mastered</span></div>
+      <div class="stat"><b id="st-tier">1</b><span>current level (of 5)</span></div>
+      <div class="stat"><b id="st-streak">0</b><span>day streak</span></div>
+      <div class="stat"><b id="st-due">0</b><span>words to review</span></div>
+    </div>
+    <div class="card">
+      <button class="primary big" id="go-spell">Spell</button>
+      <p class="muted">Hear a word and type it. 10 words.</p>
+    </div>
+    <div class="card">
+      <button class="big" id="go-meanings">Meanings</button>
+      <p class="muted">Pick the right definition. 10 words. <span id="st-meanings"></span></p>
+    </div>
+    <p><button class="danger" id="reset">Reset progress</button></p>
+  </section>
+
+  <!-- SPELL -->
+  <section id="spell" hidden>
+    <div class="topbar">
+      <span class="count" id="sp-count">Word 1 of 10</span>
+      <button id="sp-quit">Quit</button>
+    </div>
+
+    <div id="sp-start" class="card">
+      <h2>Ready?</h2>
+      <p>Turn your sound on. Listen to each word, then type it.</p>
+      <button class="primary big" id="sp-begin">Start</button>
+    </div>
+
+    <div id="sp-play" hidden>
+      <div class="clips">
+        <button type="button" class="primary keepfocus" data-clip="w">🔊 Say word</button>
+        <button type="button" class="keepfocus" data-clip="d">Definition</button>
+        <button type="button" class="keepfocus" data-clip="s">Sentence</button>
+        <button type="button" class="keepfocus" data-clip="o">Origin</button>
+      </div>
+      <p class="hint" id="sp-audio-hint" hidden>Tap "Say word" to hear the word.</p>
+      <form class="answer" id="sp-form" autocomplete="off">
+        <input id="sp-input" type="text" inputmode="text" enterkeyhint="done"
+               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               aria-label="Type the word">
+        <button class="primary" type="submit">Check</button>
+      </form>
+
+      <div id="sp-good" class="feedback good" hidden>
+        <div class="verdict">✓ Correct!</div>
+        <div class="spelled" id="sp-good-word"></div>
+      </div>
+
+      <div id="sp-bad" class="feedback bad" hidden>
+        <div class="verdict">Not quite.</div>
+        <p class="muted" style="margin-bottom:0">You wrote:</p>
+        <div class="attempt" id="sp-attempt"></div>
+        <p class="muted" style="margin-bottom:0">Correct spelling:</p>
+        <div class="spelled" id="sp-correct"></div>
+        <dl class="info">
+          <dt>Meaning</dt><dd id="sp-def"></dd>
+          <dt>Sentence</dt><dd id="sp-sent"></dd>
+          <dt>Origin</dt><dd id="sp-origin"></dd>
+        </dl>
+        <div class="tip" id="sp-tip" hidden></div>
+        <p style="margin-top:14px"><button class="primary big" id="sp-next">Next word</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEANINGS -->
+  <section id="meanings" hidden>
+    <div class="topbar">
+      <span class="count" id="mn-count">Question 1 of 10</span>
+      <button id="mn-quit">Quit</button>
+    </div>
+    <div id="mn-start" class="card">
+      <h2>Meanings</h2>
+      <p>You'll see and hear a word. Choose what it means.</p>
+      <button class="primary big" id="mn-begin">Start</button>
+    </div>
+    <div id="mn-play" hidden>
+      <div class="row" style="align-items:center">
+        <div class="theword" id="mn-word" style="flex:3"></div>
+        <button id="mn-say" style="flex:1">🔊 Hear</button>
+      </div>
+      <div class="choices" id="mn-choices"></div>
+      <div id="mn-after" class="card" hidden>
+        <div class="verdict" id="mn-verdict"></div>
+        <p id="mn-sent"></p>
+        <button class="primary big" id="mn-next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" hidden>
+    <h1 id="rs-title">Nice work!</h1>
+    <div class="score" id="rs-score"></div>
+    <p class="muted" id="rs-sub"></p>
+    <div id="rs-missed-wrap" class="card" hidden>
+      <h2>Words to practice</h2>
+      <ul class="missed" id="rs-missed"></ul>
+    </div>
+    <div class="row">
+      <button class="primary big" id="rs-again">Play again</button>
+      <button class="big" id="rs-home">Home</button>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var SESSION = 10;
+  var DAY = 86400000;
+  var INTERVALS = { 1: 0, 2: 1, 3: 3, 4: 7 }; // days until due, by box
+  var KEY = "bee.v1";
+
+  var words = [];       // [{tier, word, slug, pos, lang, def, sent, tip}]
+  var state = load();
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function show(id) {
+    ["loading", "error", "home", "spell", "meanings", "results"].forEach(function (s) {
+      $(s).hidden = s !== id;
+    });
+    window.scrollTo(0, 0);
+  }
+  function slugOf(w) { return w.toLowerCase().replace(/[^a-z]/g, ""); }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function normalize(s) { return s.trim().toLowerCase().replace(/\s+/g, " ").replace(/[‘’]/g, "'"); }
+  function originText(w) {
+    return w.lang.toLowerCase() === "uncertain" ? "The origin of this word is uncertain." : w.lang;
+  }
+  function highlightWord(sentence, word) {
+    var i = sentence.toLowerCase().indexOf(word.toLowerCase());
+    if (i < 0) return esc(sentence);
+    return esc(sentence.slice(0, i)) + "<mark>" + esc(sentence.slice(i, i + word.length)) + "</mark>" + esc(sentence.slice(i + word.length));
+  }
+
+  // ---------- storage ----------
+  function blank() { return { words: {}, lastDay: null, streak: 0, mRight: 0, mTotal: 0 }; }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.words) return s;
+    } catch (e) {}
+    return blank();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ---------- progress ----------
+  function mastered(w) { var s = state.words[w.slug]; return !!s && s.b >= 3; }
+  function currentTier() {
+    for (var t = 1; t <= 5; t++) {
+      var inTier = words.filter(function (w) { return w.tier === t; });
+      if (!inTier.length) continue;
+      var m = inTier.filter(mastered).length;
+      if (m < 0.8 * inTier.length) return t;
+    }
+    return 5;
+  }
+  function dueWords(now) {
+    return words.filter(function (w) {
+      var s = state.words[w.slug]; return s && s.due <= now;
+    }).sort(function (a, b) { return state.words[a.slug].due - state.words[b.slug].due; });
+  }
+  function streakNow() {
+    if (!state.lastDay) return 0;
+    var today = dayKey(Date.now()), yest = dayKey(Date.now() - DAY);
+    return (state.lastDay === today || state.lastDay === yest) ? state.streak : 0;
+  }
+  function markDayDone() {
+    var today = dayKey(Date.now()), yest = dayKey(Date.now() - DAY);
+    if (state.lastDay === today) return;
+    state.streak = state.lastDay === yest ? (state.streak || 0) + 1 : 1;
+    state.lastDay = today;
+    save();
+  }
+  function record(w, correct) {
+    var s = state.words[w.slug];
+    if (!s) s = { b: 0, due: 0, ok: 0, miss: 0 };
+    if (correct) { s.b = s.b === 0 ? 2 : Math.min(4, s.b + 1); s.ok++; }
+    else { s.b = 1; s.miss++; }
+    s.due = startOfDay(Date.now()) + INTERVALS[s.b] * DAY;
+    state.words[w.slug] = s;
+    save();
+  }
+
+  function pickSpellSession() {
+    var now = Date.now();
+    var picked = [], used = {};
+    function add(w) { if (!used[w.slug] && picked.length < SESSION) { used[w.slug] = 1; picked.push(w); } }
+
+    var due = dueWords(now);
+    due.slice(0, Math.floor(SESSION / 2)).forEach(add);
+
+    // unseen words: current tier first, then harder tiers, then easier ones
+    var tier = currentTier();
+    var order = [];
+    for (var t = tier; t <= 5; t++) order.push(t);
+    for (t = tier - 1; t >= 1; t--) order.push(t);
+    order.forEach(function (t) {
+      shuffle(words.filter(function (w) { return w.tier === t && !state.words[w.slug]; })).forEach(add);
+    });
+    // still short (everything seen): more due words, then the least-known seen words
+    due.forEach(add);
+    words.filter(function (w) { return state.words[w.slug]; })
+      .sort(function (a, b) { return (state.words[a.slug].b - state.words[b.slug].b) || (state.words[a.slug].due - state.words[b.slug].due); })
+      .forEach(add);
+    return shuffle(picked);
+  }
+
+  // ---------- audio ----------
+  var player = new Audio();
+  player.preload = "auto";
+  function play(slug, kind, onFail) {
+    player.pause();
+    player.src = "audio/" + slug + "_" + kind + ".mp3";
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { if (onFail) onFail(); });
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    $("st-mastered").textContent = words.filter(mastered).length + " / " + words.length;
+    $("st-tier").textContent = currentTier();
+    $("st-streak").textContent = streakNow();
+    $("st-due").textContent = dueWords(Date.now()).length;
+    $("st-meanings").textContent = state.mTotal ? "Score so far: " + state.mRight + " of " + state.mTotal + " right." : "";
+    var r = $("reset"); r.classList.remove("armed"); r.textContent = "Reset progress";
+    show("home");
+  }
+  $("reset").onclick = function () {
+    var r = this;
+    if (!r.classList.contains("armed")) {
+      r.classList.add("armed"); r.textContent = "Tap again to erase all progress";
+      setTimeout(function () { r.classList.remove("armed"); r.textContent = "Reset progress"; }, 4000);
+      return;
+    }
+    state = blank(); save(); renderHome();
+  };
+
+  // ---------- spell mode ----------
+  var sp = null; // {queue, i, total, current, retried:{}, done:{}, right, missed:[], busy}
+
+  function startSpell() {
+    sp = { queue: pickSpellSession(), i: 0, retried: {}, done: {}, right: 0, missed: [] };
+    sp.total = sp.queue.length;
+    $("sp-start").hidden = false;
+    $("sp-play").hidden = true;
+    $("sp-count").textContent = sp.total + " words";
+    show("spell");
+  }
+
+  function spellWord() {
+    if (sp.i >= sp.queue.length) return finishSpell();
+    var w = sp.current = sp.queue[sp.i];
+    var firstPass = sp.i < sp.total;
+    $("sp-count").textContent = firstPass ? "Word " + (sp.i + 1) + " of " + sp.total : "Try again: " + (sp.i - sp.total + 1) + " of " + (sp.queue.length - sp.total);
+    $("sp-good").hidden = true; $("sp-bad").hidden = true;
+    $("sp-form").hidden = false; $("sp-audio-hint").hidden = true;
+    var inp = $("sp-input"); inp.value = ""; inp.readOnly = false; sp.busy = false;
+    $("sp-play").hidden = false; $("sp-start").hidden = true;
+    inp.focus();
+    play(w.slug, "w", function () { $("sp-audio-hint").hidden = false; });
+  }
+
+  function spellLcsMarks(attempt, word) {
+    // mark letters of the correct word that are not matched by the attempt (LCS alignment)
+    var a = attempt.toLowerCase(), b = word.toLowerCase(), n = a.length, m = b.length, i, j;
+    var L = []; for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var keep = new Array(m).fill(false); i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { keep[j] = true; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+    }
+    var out = "";
+    for (j = 0; j < m; j++) out += keep[j] ? esc(word[j]) : '<span class="miss">' + esc(word[j]) + "</span>";
+    return out;
+  }
+
+  function checkSpell(e) {
+    e.preventDefault();
+    var w = sp.current, inp = $("sp-input");
+    if (sp.busy) return;
+    var attempt = normalize(inp.value);
+    if (!attempt) { inp.focus(); return; }
+    var ok = attempt === w.word.toLowerCase();
+    var firstTry = !sp.done[w.slug];
+    if (firstTry) {
+      sp.done[w.slug] = true;
+      record(w, ok);
+      if (ok) sp.right++; else sp.missed.push(w);
+    }
+    sp.busy = true;
+    if (ok) {
+      inp.readOnly = true; // stay focused so the on-screen keyboard stays open
+      $("sp-good-word").textContent = w.word;
+      $("sp-good").hidden = false;
+      sp.i++;
+      setTimeout(spellWord, 1300);
+      return;
+    }
+    if (!sp.retried[w.slug]) { sp.retried[w.slug] = true; sp.queue.push(w); }
+    inp.blur();
+    $("sp-form").hidden = true;
+    $("sp-attempt").textContent = inp.value.trim();
+    $("sp-correct").innerHTML = spellLcsMarks(attempt, w.word);
+    $("sp-def").textContent = w.pos + ": " + w.def;
+    $("sp-sent").innerHTML = highlightWord(w.sent, w.word);
+    $("sp-origin").textContent = originText(w);
+    $("sp-tip").hidden = !w.tip;
+    $("sp-tip").textContent = w.tip ? "Tip: " + w.tip : "";
+    $("sp-bad").hidden = false;
+    play(w.slug, "w");
+    sp.i++;
+  }
+
+  function finishSpell() {
+    markDayDone();
+    var n = sp.total;
+    $("rs-title").textContent = sp.right === n ? "Perfect round! 🎉" : sp.right >= n * 0.7 ? "Great job!" : "Good practice!";
+    $("rs-score").textContent = sp.right + " / " + n;
+    $("rs-sub").textContent = "spelled right on the first try";
+    showMissed(sp.missed);
+    lastMode = startSpell;
+    show("results");
+  }
+
+  function showMissed(list) {
+    $("rs-missed-wrap").hidden = !list.length;
+    $("rs-missed").innerHTML = list.map(function (w) {
+      return "<li><b>" + esc(w.word) + "</b>: " + esc(w.def) + "</li>";
+    }).join("");
+  }
+
+  $("sp-form").onsubmit = checkSpell;
+  $("sp-begin").onclick = spellWord;
+  $("sp-next").onclick = spellWord;
+  $("sp-quit").onclick = function () { player.pause(); renderHome(); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-clip]"), function (b) {
+    b.onclick = function () { if (sp && sp.current) { $("sp-audio-hint").hidden = true; play(sp.current.slug, b.getAttribute("data-clip")); } };
+  });
+  // keep the on-screen keyboard open when tapping the audio buttons
+  Array.prototype.forEach.call(document.querySelectorAll(".keepfocus"), function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  });
+
+  // ---------- meanings mode ----------
+  var mn = null;
+  var lastMode = null;
+
+  function pickMeanings() {
+    var tier = currentTier();
+    var pool = words.filter(function (w) { return w.tier <= Math.min(5, tier + 1); });
+    var seen = shuffle(pool.filter(function (w) { return state.words[w.slug]; }));
+    var unseen = shuffle(pool.filter(function (w) { return !state.words[w.slug]; }));
+    // favor words she has met while spelling, then new ones
+    var half = Math.ceil(SESSION / 2);
+    var list = seen.slice(0, half);
+    list = list.concat(unseen.slice(0, SESSION - list.length));
+    if (list.length < SESSION) list = list.concat(seen.slice(half, half + SESSION - list.length));
+    return shuffle(list);
+  }
+
+  function choicesFor(w) {
+    var near = shuffle(words.filter(function (x) {
+      return x.slug !== w.slug && Math.abs(x.tier - w.tier) <= 1 && x.def !== w.def;
+    }));
+    var opts = [w], defs = {}; defs[w.def] = 1;
+    for (var i = 0; i < near.length && opts.length < 4; i++) {
+      if (!defs[near[i].def]) { defs[near[i].def] = 1; opts.push(near[i]); }
+    }
+    return shuffle(opts);
+  }
+
+  function startMeanings() {
+    mn = { list: pickMeanings(), i: 0, right: 0, missed: [] };
+    $("mn-start").hidden = false; $("mn-play").hidden = true;
+    $("mn-count").textContent = mn.list.length + " questions";
+    show("meanings");
+  }
+
+  function meaningQ() {
+    if (mn.i >= mn.list.length) return finishMeanings();
+    var w = mn.current = mn.list[mn.i];
+    $("mn-start").hidden = true; $("mn-play").hidden = false; $("mn-after").hidden = true;
+    $("mn-count").textContent = "Question " + (mn.i + 1) + " of " + mn.list.length;
+    $("mn-word").textContent = w.word;
+    var box = $("mn-choices"); box.innerHTML = "";
+    choicesFor(w).forEach(function (o) {
+      var b = document.createElement("button");
+      b.textContent = o.def;
+      b.onclick = function () { answerMeaning(o, b); };
+      b.setAttribute("data-slug", o.slug);
+      box.appendChild(b);
+    });
+    play(w.slug, "w");
+  }
+
+  function answerMeaning(choice, btn) {
+    var w = mn.current, ok = choice.slug === w.slug;
+    Array.prototype.forEach.call($("mn-choices").children, function (b) {
+      b.disabled = true; b.style.opacity = 1;
+      if (b.getAttribute("data-slug") === w.slug) b.classList.add("right");
+    });
+    if (!ok) btn.classList.add("wrong");
+    if (ok) mn.right++; else mn.missed.push(w);
+    state.mTotal++; if (ok) state.mRight++; save();
+    $("mn-verdict").textContent = ok ? "✓ Right!" : "Not quite. The answer is highlighted in green.";
+    $("mn-verdict").style.color = ok ? "var(--good)" : "var(--bad)";
+    $("mn-sent").innerHTML = highlightWord(w.sent, w.word);
+    $("mn-after").hidden = false;
+    play(w.slug, "s");
+    mn.i++;
+  }
+
+  function finishMeanings() {
+    markDayDone();
+    var n = mn.list.length;
+    $("rs-title").textContent = mn.right === n ? "Perfect round! 🎉" : mn.right >= n * 0.7 ? "Great job!" : "Good practice!";
+    $("rs-score").textContent = mn.right + " / " + n;
+    $("rs-sub").textContent = "meanings right";
+    showMissed(mn.missed);
+    lastMode = startMeanings;
+    show("results");
+  }
+
+  $("mn-begin").onclick = meaningQ;
+  $("mn-next").onclick = meaningQ;
+  $("mn-say").onclick = function () { if (mn && mn.current) play(mn.current.slug, "w"); };
+  $("mn-quit").onclick = function () { player.pause(); renderHome(); };
+
+  // ---------- navigation ----------
+  $("go-spell").onclick = startSpell;
+  $("go-meanings").onclick = startMeanings;
+  $("rs-again").onclick = function () { (lastMode || startSpell)(); };
+  $("rs-home").onclick = renderHome;
+
+  // ---------- load ----------
+  function parseWords(text) {
+    var out = [];
+    text.split(/\r?\n/).forEach(function (line) {
+      var s = line.trim();
+      if (!s || s.charAt(0) === "#") return;
+      var f = s.split("|").map(function (x) { return x.trim(); });
+      if (f.length < 7) return;
+      var w = { tier: parseInt(f[0], 10), word: f[1], slug: slugOf(f[1]), pos: f[2], lang: f[3], def: f[4], sent: f[5], tip: f[6] || "" };
+      if (w.tier >= 1 && w.tier <= 5 && w.word) out.push(w);
+    });
+    return out;
+  }
+
+  fetch("words.txt", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (text) {
+      words = parseWords(text);
+      if (!words.length) throw new Error("words.txt has no words in it.");
+      renderHome();
+    })
+    .catch(function (err) {
+      $("error-msg").textContent = "Error: " + (err && err.message ? err.message : err);
+      show("error");
+    });
+})();
+</script>
+</body>
+</html>
